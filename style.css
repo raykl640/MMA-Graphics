@@ -1,0 +1,110 @@
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #05060f;
+  --surface: #0d0f1e;
+  --border:  #1c2040;
+  --text:    #c8cfe8;
+  --muted:   #555d88;
+  --accent:  #4f7cff;
+
+  --col-app: #ff6b35;
+  --col-geo: #4fc3f7;
+  --col-ras: #69f0ae;
+
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 3rem;
+  gap: 1.4rem;
+}
+
+
+header { text-align: center; }
+
+header h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+header .sub {
+  margin-top: .3rem;
+  font-size: .78rem;
+  letter-spacing: .22em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+
+main { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; }
+
+canvas {
+  display: block;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #000;
+}
+
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem 2.2rem;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: .8rem 1.4rem;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: .8rem;
+  letter-spacing: .05em;
+  color: var(--muted);
+}
+
+.controls input[type="range"] {
+  accent-color: var(--accent);
+  width: 110px;
+}
+
+.controls input[type="checkbox"] {
+  accent-color: var(--col-geo);
+  width: 14px; height: 14px;
+  cursor: pointer;
+}
+
+
+.pipeline-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .9rem;
+  justify-content: center;
+}
+
+.tag {
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: .22rem .65rem;
+  border-radius: 3px;
+  border: 1px solid;
+}
+
+.tag.app { color: var(--col-app); border-color: var(--col-app); }
+.tag.geo { color: var(--col-geo); border-color: var(--col-geo); }
+.tag.ras { color: var(--col-ras); border-color: var(--col-ras); }
